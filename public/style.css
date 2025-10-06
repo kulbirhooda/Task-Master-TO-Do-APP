@@ -1,0 +1,217 @@
+:root {
+        --primary-color: #BB86FC; /* Light Purple (Accent) */
+        --secondary-color: #03DAC6; /* Cyan/Teal (Highlight) */
+        --background-dark: #121212; /* Deep Charcoal Background */
+        --card-surface: #1E1E1E; /* Slightly Lighter Surface for Cards */
+        --text-light: #E0E0E0;
+        --shadow-dark: 0 4px 10px rgba(0, 0, 0, 0.4);
+        --shadow-focus: 0 0 10px var(--primary-color);
+        --hover-scale: 1.01;
+    }
+
+    /* Global Reset and Layout */
+    body {
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background-dark);
+        color: var(--text-light);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding: 60px 20px;
+    }
+
+    /* Container */
+    .container {
+        width: 100%;
+        max-width: 550px;
+        background-color: var(--card-surface);
+        padding: 30px 30px 20px 30px;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Stronger shadow in dark mode */
+    }
+
+    /* Header */
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.8em;
+        font-weight: 800;
+        text-shadow: 0 0 5px rgba(187, 134, 252, 0.3); /* Subtle glow effect */
+    }
+
+    /* Form (Input Area) */
+    #task-form {
+        display: flex;
+        margin-bottom: 30px;
+        gap: 10px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow-dark);
+    }
+
+    #task-input {
+        flex-grow: 1;
+        padding: 14px 15px;
+        border: none;
+        background-color: #2c2c2c;
+        color: var(--text-light);
+        font-size: 1.05em;
+        outline: none;
+        transition: box-shadow 0.3s ease;
+    }
+
+    #task-input::placeholder {
+        color: #888;
+    }
+
+    #task-input:focus {
+        box-shadow: inset 0 0 5px var(--secondary-color);
+    }
+
+    /* Buttons (General Styles) */
+    button {
+        padding: 14px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95em;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.2s, transform 0.1s, box-shadow 0.3s;
+    }
+
+    #task-form button {
+        background-color: var(--primary-color);
+        color: var(--background-dark);
+        flex-shrink: 0;
+        border-radius: 0; /* Match form shape */
+    }
+
+    #task-form button:hover {
+        background-color: #C5A0FF;
+        transform: scale(1.02);
+    }
+
+    /* Filter Buttons */
+    .filter-buttons {
+        display: flex;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .filter-buttons button {
+        background-color: #333;
+        color: var(--text-light);
+        padding: 8px 15px;
+    }
+
+    .filter-buttons button.active {
+        background-color: var(--secondary-color); /* Bright Teal */
+        color: var(--background-dark);
+        box-shadow: 0 0 8px rgba(3, 218, 198, 0.6);
+    }
+
+    .filter-buttons button:hover:not(.active) {
+        background-color: #444;
+        transform: translateY(-1px);
+    }
+
+    /* Task List Items (The core animation area) */
+    #task-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px 0;
+    }
+
+    #task-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        margin-bottom: 10px;
+        background-color: #222;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    /* Awesome Animation: Lift and glow on hover */
+    #task-list li:hover {
+        transform: scale(var(--hover-scale)); 
+        box-shadow: 0 0 15px rgba(187, 134, 252, 0.4); 
+        background-color: #252525;
+    }
+    
+    .task-text {
+        flex-grow: 1;
+        font-size: 1.1em;
+        color: var(--text-light);
+        margin-right: 15px;
+    }
+    
+    /* Completed Task Style */
+    .completed {
+        border-left: 4px solid #888;
+        opacity: 0.6;
+    }
+    .completed .task-text {
+        text-decoration: line-through;
+        color: #999;
+    }
+
+    /* Task Actions (Buttons inside <li>) */
+    .task-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .task-actions button {
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 0.85em;
+        line-height: 1;
+        opacity: 0.8; /* Subtle transparency */
+    }
+    .task-actions button:hover {
+        opacity: 1; /* Fade to full opacity on hover */
+        transform: scale(1.05); /* Small pump animation */
+    }
+
+    .complete-btn {
+        background-color: var(--secondary-color);
+        color: var(--background-dark);
+    }
+
+    .edit-btn {
+        background-color: #FFA726; /* Warm Orange/Amber */
+        color: var(--background-dark);
+    }
+
+    .delete-btn {
+        background-color: #CF6679; /* Soft Red/Error color */
+        color: var(--text-light);
+    }
+    
+    /* Clear Completed Button (Footer) */
+    #clear-completed {
+        background-color: #333;
+        color: var(--text-light);
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #clear-completed:hover {
+        background-color: #555;
+        box-shadow: 0 0 5px #fff;
+    }
